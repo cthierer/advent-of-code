@@ -1,0 +1,40 @@
+{
+	"name": "advent-of-code",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Advent of Code puzzle solutions for 2026",
+	"homepage": "https://github.com/cthierer/advent-of-code#readme",
+	"bugs": {
+		"url": "https://github.com/cthierer/advent-of-code/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/cthierer/advent-of-code.git"
+	},
+	"license": "UNLICENSED",
+	"author": "Chris Thierer",
+	"type": "module",
+	"engines": {
+		"node": ">=26"
+	},
+	"scripts": {
+		"test": "node --test",
+		"typecheck": "tsc",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"check": "npm run typecheck && npm run lint && npm run format:check"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@types/node": "^26.6.11",
+		"eslint": "^10.16.0",
+		"eslint-config-prettier": "^10.1.9",
+		"globals": "^17.15.0",
+		"jiti": "^2.7.0",
+		"prettier": "^3.10.1",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.74.0"
+	}
+}
