@@ -30,19 +30,33 @@ const getFrequencies = async <T>(generator: AsyncGenerator<T>) => {
 	return next.value
 }
 
-const part1 = async () => {
+const topThreeProduct = (frequencies: Array<[number, number]>) => {
+	const topThree = frequencies.slice(0, 3).map(([id]) => id)
+	const product = topThree.reduce((last, value) => last * value)
+	return product
+}
+
+const bottomThreeProduct = (frequencies: Array<[number, number]>) => {
+	const bottomThree = frequencies.slice(-3).map(([id]) => id)
+	const product = bottomThree.reduce((last, value) => last * value)
+	return product
+}
+
+const main = async () => {
 	const reader = readline.createInterface({ input: process.stdin })
 	const readingIds = readIds(reader)
 
 	try {
 		const frequencies = await getFrequencies(readingIds)
-		const topThree = frequencies.slice(0, 3).map(([id]) => id)
-		const product = topThree.reduce((last, value) => last * value)
 
-		console.log('Result: %d', product)
+		const part1 = topThreeProduct(frequencies)
+		console.log('\nPART 1\n------\nResult: %d', part1)
+
+		const part2 = bottomThreeProduct(frequencies)
+		console.log('\nPART 2\n------\nResult: %d', part2)
 	} catch (err) {
 		console.error('unable to read ID list: %O', err)
 	}
 }
 
-part1()
+main()
