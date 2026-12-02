@@ -1,4 +1,3 @@
-import { lstatSync } from 'node:fs'
 import * as readline from 'node:readline'
 
 const readIds = async function* (reader: readline.Interface) {
@@ -18,7 +17,9 @@ const countFrequencies = async function* <T>(generator: AsyncGenerator<T>) {
 		frequencies.set(value, frequency + 1)
 		yield value
 	}
-	return Array.from(frequencies.entries()).sort(([, frequencyA], [, frequencyB]) => frequencyB - frequencyA)
+	return Array.from(frequencies.entries()).sort(
+		([, frequencyA], [, frequencyB]) => frequencyB - frequencyA,
+	)
 }
 
 const getFrequencies = async <T>(generator: AsyncGenerator<T>) => {
@@ -30,13 +31,13 @@ const getFrequencies = async <T>(generator: AsyncGenerator<T>) => {
 	return next.value
 }
 
-const topThreeProduct = (frequencies: Array<[number, number]>) => {
+const topThreeProduct = (frequencies: [number, number][]) => {
 	const topThree = frequencies.slice(0, 3).map(([id]) => id)
 	const product = topThree.reduce((last, value) => last * value)
 	return product
 }
 
-const bottomThreeProduct = (frequencies: Array<[number, number]>) => {
+const bottomThreeProduct = (frequencies: [number, number][]) => {
 	const bottomThree = frequencies.slice(-3).map(([id]) => id)
 	const product = bottomThree.reduce((last, value) => last * value)
 	return product
@@ -59,4 +60,6 @@ const main = async () => {
 	}
 }
 
-main()
+main().catch((err: unknown) => {
+	console.error('unexpected problem: %O', err)
+})
