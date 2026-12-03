@@ -67,6 +67,12 @@ export default defineConfig(
 					ignoreTypeReferences: true,
 				},
 			],
+			'@typescript-eslint/no-unnecessary-condition': [
+				'error',
+				{
+					allowConstantLoopConditions: true,
+				},
+			],
 		},
 	},
 	{
