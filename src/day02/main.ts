@@ -90,10 +90,9 @@ const maximizeDistance = function* (program: string[]): Iterator<string> {
 
 const main = async () => {
 	const reader = readline.createInterface({ input: process.stdin })
-	const readingProgram = readProgram(reader)
-	const program = await Array.fromAsync(readingProgram)
-
 	try {
+		const program = await Array.fromAsync(readProgram(reader))
+
 		const path1 = Array.from(walk(program.values()))
 		const sum1 = path1.reduce((sum, [, distance]) => sum + distance, 0)
 		console.log('\nPART 1\n------\nResult: %d', sum1)
@@ -102,7 +101,7 @@ const main = async () => {
 		const sum2 = path2.reduce((sum, [, distance]) => sum + distance, 0)
 		console.log('\nPART 2\n------\nResult: %d', sum2)
 	} catch (err) {
-		console.error('unable to read program: %O', err)
+		console.error('unable to process program: %O', err)
 	}
 }
 
