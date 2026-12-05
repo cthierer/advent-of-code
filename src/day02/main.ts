@@ -40,19 +40,18 @@ const iterateWaypoints = function* (step: number): Generator<string> {
 }
 
 const navigate = function* (waypoints: Iterator<string>) {
-	let next = waypoints.next()
 	let distance = 0
+	let next = waypoints.next()
+	let destination = !next.done ? next.value : COLORS[0]
 	while (!next.done) {
-		const destination = (yield distance) as unknown
-		if (typeof destination !== 'string' || !COLORS.includes(destination)) {
-			throw new Error(`invalid destination: "${String(destination)}"`)
+		const waypoint = next.value
+		if (destination === waypoint) {
+			destination = (yield distance) as string
+			distance = 0
 		}
 
-		distance = 0
-		do {
-			next = waypoints.next()
-			distance += 1
-		} while (!next.done && next.value !== destination)
+		next = waypoints.next()
+		distance += 1
 	}
 }
 
@@ -72,7 +71,7 @@ const walk = function* (program: Iterator<string>): Iterable<[string, number]> {
 	}
 }
 
-const maximizeDistance = function* (program: string[]): Generator<string> {
+const maximizeDistance = function* (program: string[]): Iterator<string> {
 	const waypoints = iterateWaypoints(-1)
 	const remainingProgram = [...program]
 
