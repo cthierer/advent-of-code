@@ -56,24 +56,23 @@ const navigate = function* (waypoints: Iterator<string>) {
 	}
 }
 
-const walk = function* (program: Iterable<string>): Iterable<[string, number]> {
+const walk = function* (program: Iterator<string>): Iterable<[string, number]> {
 	const navigator = navigate(iterateWaypoints(1))
-	if (navigator.next().done) {
-		throw new Error('empty navigator')
-	}
+	navigator.next()
 
-	for (const destination of program) {
-		const { value: distance, done } = navigator.next(destination)
-		if (typeof distance === 'number') {
-			yield [destination, distance]
+	let next = program.next()
+	while (!next.done) {
+		const destination = next.value
+		const distance = navigator.next(destination)
+		if (!distance.done) {
+			yield [destination, distance.value]
 		}
-		if (done) {
-			break
-		}
+
+		next = program.next()
 	}
 }
 
-const maximizeDistance = function* (program: string[]): Iterable<string> {
+const maximizeDistance = function* (program: string[]): Generator<string> {
 	const waypoints = iterateWaypoints(-1)
 	const remainingProgram = [...program]
 
@@ -96,7 +95,7 @@ const main = async () => {
 	const program = await Array.fromAsync(readingProgram)
 
 	try {
-		const path1 = Array.from(walk(program))
+		const path1 = Array.from(walk(program.values()))
 		const sum1 = path1.reduce((sum, [, distance]) => sum + distance, 0)
 		console.log('\nPART 1\n------\nResult: %d', sum1)
 
