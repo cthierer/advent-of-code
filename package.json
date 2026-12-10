@@ -46,5 +46,8 @@
 			"prettier --write"
 		],
 		"!(*.{ts,js,mjs})": "prettier --write --ignore-unknown"
+	},
+	"dependencies": {
+		"decimal.js": "^10.6.0"
 	}
 }

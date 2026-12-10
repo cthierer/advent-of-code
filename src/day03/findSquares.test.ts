@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import findSquares from './findSquares.ts'
+import findSymbol from './findSymbol.ts'
 
 describe('findSquares', () => {
 	it('identifies maps with one square', () => {
@@ -29,7 +30,7 @@ describe('findSquares', () => {
 		]
 
 		for (const map of maps) {
-			const squares = Array.from(findSquares(map, '#'))
+			const squares = Array.from(findSquares(map, findSymbol(map, '#')))
 			const numSquares = squares.length
 			assert.strictEqual(
 				numSquares,
@@ -73,7 +74,7 @@ describe('findSquares', () => {
 		]
 
 		for (const map of maps) {
-			const squares = Array.from(findSquares(map, '#'))
+			const squares = Array.from(findSquares(map, findSymbol(map, '#')))
 			const numSquares = squares.length
 			assert.strictEqual(
 				numSquares,
@@ -95,7 +96,7 @@ describe('findSquares', () => {
 		]
 
 		for (const map of maps) {
-			const squares = Array.from(findSquares(map, '#'))
+			const squares = Array.from(findSquares(map, findSymbol(map, '#')))
 			const numSquares = squares.length
 			assert.strictEqual(
 				numSquares,
@@ -117,7 +118,7 @@ describe('findSquares', () => {
 		]
 
 		for (const map of maps) {
-			const squares = Array.from(findSquares(map, '#'))
+			const squares = Array.from(findSquares(map, findSymbol(map, '#')))
 			const numSquares = squares.length
 			assert.strictEqual(
 				numSquares,

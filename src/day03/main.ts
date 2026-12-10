@@ -1,5 +1,7 @@
 import * as readline from 'node:readline'
 import findSquares from './findSquares.ts'
+import findSymbol from './findSymbol.ts'
+import findAllSquares from './findAllSquares.ts'
 
 const SYMBOL_TREE = '#'
 
@@ -25,10 +27,13 @@ const main = async () => {
 	const reader = readline.createInterface({ input: process.stdin })
 
 	try {
-		const map = await readMap(reader)
-		const treeSquares = Array.from(findSquares(map, SYMBOL_TREE))
-		const numTreeSquares = treeSquares.length
-		console.log('\nPART 1\n------\nResult: %d', numTreeSquares)
+		const map = Array.from(await readMap(reader))
+
+		const treeSquares = Array.from(findSquares(map, findSymbol(map, SYMBOL_TREE)))
+		console.log('\nPART 1\n------\nResult: %d', treeSquares.length)
+
+		const allTreeSquares = Array.from(findAllSquares(findSymbol(map, SYMBOL_TREE)))
+		console.log('\nPART 2\n------\nResult: %d', allTreeSquares.length)
 	} catch (err) {
 		console.error('unable to find squares: %O', err)
 	}
