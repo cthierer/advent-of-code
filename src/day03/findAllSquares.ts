@@ -1,78 +1,30 @@
-import { Decimal } from 'decimal.js'
+import type { Square } from './Square.ts'
 
-const calcDistance = ([rowA, colA]: [number, number], [rowB, colB]: [number, number]): Decimal =>
-	Decimal.pow(rowB - rowA, 2).add(Decimal.pow(colB - colA, 2))
+const findAllSquares = function* (
+	grid: string[][],
+	allCoordinates: Iterable<[number, number]>,
+): Generator<Square> {
+	const points = Array.from(allCoordinates)
 
-const calcOppositeVertexDistance = (length: Decimal): Decimal => length.mul(2)
+	for (const [rowA, colA] of points) {
+		const symbol = grid[rowA]?.[colA]
 
-const findNextVertex = function* (
-	candidates: [number, number][],
-	found: [number, number][] = [],
-): Generator<[number, number][]> {
-	if (found.length >= 4) {
-		yield found
-	}
+		for (const [rowB, colB] of points) {
+			const deltaRow = rowB - rowA
+			const deltaCol = colB - colA
 
-	const [first, second, third] = found
-
-	for (let i = 0; i < candidates.length; i += 1) {
-		const coordinates = candidates[i]
-		if (!coordinates) {
-			continue
-		}
-
-		if (!first) {
-			yield* findNextVertex(candidates.slice(i + 1), [coordinates])
-			continue
-		}
-
-		if (!second) {
-			yield* findNextVertex(candidates.slice(i + 1), [first, coordinates])
-			continue
-		}
-
-		const length = calcDistance(first, second)
-		const oppositeVertexLength = calcOppositeVertexDistance(length)
-
-		if (!third) {
-			const distanceA = calcDistance(first, coordinates)
-			const distanceB = calcDistance(second, coordinates)
-
-			if (distanceA.equals(length) && distanceB.equals(oppositeVertexLength)) {
-				yield* findNextVertex(candidates.slice(i + 1), [first, second, coordinates])
+			if (deltaRow < 0 || deltaCol <= 0) {
+				continue
 			}
-			continue
+
+			if (
+				grid[rowB]?.[colB] === symbol &&
+				grid[rowA + deltaCol]?.[colA - deltaRow] === symbol &&
+				grid[rowB + deltaCol]?.[colB - deltaRow] === symbol
+			) {
+				yield { coordinates: [rowA, colA], length: Math.hypot(deltaRow, deltaCol) }
+			}
 		}
-
-		const distanceA = calcDistance(first, coordinates)
-		const distanceB = calcDistance(second, coordinates)
-		const distanceC = calcDistance(third, coordinates)
-
-		if (
-			distanceA.equals(oppositeVertexLength) &&
-			distanceB.equals(length) &&
-			distanceC.equals(length)
-		) {
-			yield* findNextVertex(candidates.slice(i + 1), [first, second, third, coordinates])
-		}
-	}
-}
-
-interface Square {
-	coordinates: [number, number]
-	length: number
-}
-
-const findAllSquares = function* (allCoordinates: Iterable<[number, number]>): Generator<Square> {
-	const arrCoordinates = Array.from(allCoordinates)
-	for (const square of findNextVertex(arrCoordinates)) {
-		const [first, second] = square
-		if (!first || !second) {
-			continue
-		}
-
-		const length = calcDistance(first, second).toNumber()
-		yield { coordinates: first, length }
 	}
 }
 

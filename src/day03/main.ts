@@ -32,7 +32,7 @@ const main = async () => {
 		const treeSquares = Array.from(findSquares(map, findSymbol(map, SYMBOL_TREE)))
 		console.log('\nPART 1\n------\nResult: %d', treeSquares.length)
 
-		const allTreeSquares = Array.from(findAllSquares(findSymbol(map, SYMBOL_TREE)))
+		const allTreeSquares = Array.from(findAllSquares(map, findSymbol(map, SYMBOL_TREE)))
 		console.log('\nPART 2\n------\nResult: %d', allTreeSquares.length)
 	} catch (err) {
 		console.error('unable to find squares: %O', err)

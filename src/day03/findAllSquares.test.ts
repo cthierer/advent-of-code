@@ -39,7 +39,7 @@ describe('findAllSquares', () => {
 		]
 
 		for (const map of maps) {
-			const squares = Array.from(findAllSquares(findSymbol(map, '#')))
+			const squares = Array.from(findAllSquares(map, findSymbol(map, '#')))
 			const numSquares = squares.length
 			assert.strictEqual(
 				numSquares,
@@ -72,7 +72,7 @@ describe('findAllSquares', () => {
 		]
 
 		for (const map of maps) {
-			const squares = Array.from(findAllSquares(findSymbol(map, '#')))
+			const squares = Array.from(findAllSquares(map, findSymbol(map, '#')))
 			const numSquares = squares.length
 			assert.strictEqual(
 				numSquares,
@@ -94,7 +94,7 @@ describe('findAllSquares', () => {
 		]
 
 		for (const map of maps) {
-			const squares = Array.from(findAllSquares(findSymbol(map, '#')))
+			const squares = Array.from(findAllSquares(map, findSymbol(map, '#')))
 			const numSquares = squares.length
 			assert.strictEqual(
 				numSquares,
@@ -118,7 +118,7 @@ describe('findAllSquares', () => {
 		]
 
 		for (const map of maps) {
-			const squares = Array.from(findAllSquares(findSymbol(map, '#')))
+			const squares = Array.from(findAllSquares(map, findSymbol(map, '#')))
 			const numSquares = squares.length
 			assert.strictEqual(
 				numSquares,
