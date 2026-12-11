@@ -1,13 +1,6 @@
 const SYMBOL_MISSING_INSTRUCTION = '?'
 
 const COLOR_RED = 'r'
-const COLOR_ORANGE = 'o'
-const COLOR_YELLOW = 'y'
-const COLOR_GREEN = 'g'
-const COLOR_BLUE = 'b'
-const COLOR_VIOLET = 'v'
-
-const COLORS = [COLOR_RED, COLOR_ORANGE, COLOR_YELLOW, COLOR_GREEN, COLOR_BLUE, COLOR_VIOLET]
 
 const computeVariations = function* (barcode: string): Generator<string, void> {
 	const missingInstructionIdx = barcode.indexOf(SYMBOL_MISSING_INSTRUCTION)
@@ -16,7 +9,10 @@ const computeVariations = function* (barcode: string): Generator<string, void> {
 		return
 	}
 
-	for (const color of COLORS) {
+	const possibleReplacements = new Set(barcode.replaceAll(SYMBOL_MISSING_INSTRUCTION, ''))
+	const colors = possibleReplacements.size > 0 ? possibleReplacements : [COLOR_RED]
+
+	for (const color of colors) {
 		const nextBarcode =
 			barcode.slice(0, missingInstructionIdx) + color + barcode.slice(missingInstructionIdx + 1)
 		yield* computeVariations(nextBarcode)
