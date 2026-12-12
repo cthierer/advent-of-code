@@ -1,52 +1,48 @@
 const SYMBOL_MISSING_INSTRUCTION = '?'
 
-const COLOR_RED = 'r'
+const couldMatch = (str1: string, str2: string) =>
+	Array.from(str1).every((char1, idx) => {
+		if (char1 === SYMBOL_MISSING_INSTRUCTION) {
+			return true
+		}
+		const char2 = str2.at(idx)
+		return !char2 || char2 === SYMBOL_MISSING_INSTRUCTION || char2 === char1
+	})
 
-const computeVariations = function* (barcode: string): Generator<string, void> {
-	const missingInstructionIdx = barcode.indexOf(SYMBOL_MISSING_INSTRUCTION)
-	if (missingInstructionIdx < 0) {
-		yield barcode
-		return
+const replaceMissingInstructions = (from: string, using: string) =>
+	Array.from(from)
+		.map((char, idx) => {
+			if (char === SYMBOL_MISSING_INSTRUCTION) {
+				return using.at(idx) ?? SYMBOL_MISSING_INSTRUCTION
+			}
+			return char
+		})
+		.join('')
+
+const findPatternSegment = (barcode: string) => {
+	for (let i = 0; i < barcode.length; i += 1) {
+		let pattern = barcode.slice(0, i + 1)
+		let j = i + 1
+		let matches = j < barcode.length
+		while (j < barcode.length && matches) {
+			const segment = barcode.slice(j, j + pattern.length)
+			matches = couldMatch(pattern, segment)
+			if (matches) {
+				pattern = replaceMissingInstructions(pattern, segment)
+			}
+			j += pattern.length
+		}
+
+		if (matches) {
+			return pattern
+		}
 	}
-
-	const possibleReplacements = new Set(barcode.replaceAll(SYMBOL_MISSING_INSTRUCTION, ''))
-	const colors = possibleReplacements.size > 0 ? possibleReplacements : [COLOR_RED]
-
-	for (const color of colors) {
-		const nextBarcode =
-			barcode.slice(0, missingInstructionIdx) + color + barcode.slice(missingInstructionIdx + 1)
-		yield* computeVariations(nextBarcode)
-	}
-}
-
-const findRepeatingPatterns = function* (
-	barcode: string,
-	length = barcode.length,
-): Generator<string, void> {
-	if (length <= 1) {
-		return
-	}
-
-	const candidate = barcode.slice(0, length - 1)
-	const delta = barcode.length - candidate.length
-	const search = candidate + barcode.substring(0, delta)
-
-	if (search === barcode) {
-		yield candidate
-	}
-
-	yield* findRepeatingPatterns(barcode, length - 1)
+	return barcode
 }
 
 const findShortestRepeatingPattern = (barcode: string) => {
-	let shortest
-	for (const variation of computeVariations(barcode)) {
-		const [shortestPattern] = Array.from(findRepeatingPatterns(variation)).reverse()
-		if (shortestPattern && (!shortest || shortestPattern.length < shortest.length)) {
-			shortest = shortestPattern
-		}
-	}
-	return shortest ?? barcode
+	const shortestSegment = findPatternSegment(barcode)
+	return shortestSegment
 }
 
 export default findShortestRepeatingPattern
